@@ -1,8 +1,8 @@
 package routes
 
 import (
-	"myblog/controller"
-	"myblog/middleware"
+	"golang-task/task4/controller"
+	"golang-task/task4/middleware"
 
 	"github.com/gin-gonic/gin"
 )

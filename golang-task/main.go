@@ -1,9 +1,10 @@
 package main
 
 import (
+	"golang-task/task4/config"
+	"golang-task/task4/routes"
 	"log"
-	"myblog/config"
-	"myblog/routes"
+
 	"os"
 
 	"github.com/joho/godotenv"

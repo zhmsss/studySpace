@@ -1,9 +1,9 @@
 package controller
 
 import (
-	"myblog/config"
-	"myblog/model"
-	"myblog/utils"
+	"golang-task/task4/config"
+	"golang-task/task4/model"
+	"golang-task/task4/utils"
 
 	"github.com/gin-gonic/gin"
 )
