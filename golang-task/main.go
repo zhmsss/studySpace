@@ -1,41 +1,40 @@
 package main
 
+import (
+	"log"
+	"myblog/config"
+	"myblog/routes"
+	"os"
+
+	"github.com/joho/godotenv"
+	"github.com/sirupsen/logrus"
+)
+
 func main() {
+	if err := godotenv.Load(); err != nil {
+		logrus.Warn("No .env file found, using system environment variables")
+	}
 
-	/* nums := []int{1, 3, 4, 8}
-	task2.Time2(&nums)
-	for _, v := range nums {
-		fmt.Println(v)
-	} */
+	// 初始化日志
+	logrus.SetFormatter(&logrus.JSONFormatter{})
+	logrus.Info("Starting blog application...")
 
-	// task2.Printer()
+	// 初始化数据库
+	config.InitDatabase()
 
-	// 	rect := Rectangle{Length: 4.5, Width: 7}
+	// 设置路由
+	r := routes.SetupRoutes()
 
-	// 	cir := Circle{Radius: 6}
-	// 	printInfo(rect)
-	// 	printInfo(cir)
+	// 启动服务器
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	port = ":" + port
 
-	// p := Person{Name: "zs", Age: 66}
-	// e := Employee{EmployeeId: 1, Person: Person{
-	// 	Name: "zs",
-	// 	Age:  56,
-	// }}
-	// e.PrintE()
+	logrus.WithField("port", port).Info("Server starting")
 
-	// task2.Generate()
-
-	// ch := make(chan int, 10)
-	// var wg sync.WaitGroup
-	// wg.Add(2)
-	// go func() {
-	// 	defer wg.Done()
-	// 	task2.Producer(ch, 100)
-	// }()
-	// go func() {
-	// 	defer wg.Done()
-	// 	task2.Consumer(ch)
-	// }()
-	// wg.Wait()
-
+	if err := r.Run(port); err != nil {
+		log.Fatal("Failed to start server:", err)
+	}
 }
